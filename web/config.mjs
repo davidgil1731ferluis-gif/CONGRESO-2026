@@ -1,6 +1,6 @@
 // Configuración pública. No añadir contraseñas, tokens privados ni cuentas de servicio.
 export const config={
- mode:'demo', // Activar 'firebase-spark' cuando las reglas y Apps Script estén instalados.
+ mode:'firebase-spark', // Firebase Authentication y Firestore reales; revisar la conexión de Apps Script.
  firebase:{
   apiKey:'AIzaSyCH7D2yZnywe32_GwvjO5vdOo0HKivzQ0c',
   authDomain:'cic-2027.firebaseapp.com',
