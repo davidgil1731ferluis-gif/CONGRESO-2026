@@ -6,7 +6,8 @@ import {validateSchema,validateAnswers,attendanceGate,validateImage} from './dom
 const key='eventflow-demo-v1'+(typeof location!=='undefined'&&new URLSearchParams(location.search).get('preview')==='academic'?'-academic-review':'');
 const clone=v=>structuredClone(v);
 const id=()=>crypto.randomUUID();
-export const demo=config.mode==='demo';
+// La suite activa explícitamente el adaptador local. El sitio publicado usa Firebase.
+export const demo=config.mode==='demo'||globalThis.__EVENTFLOW_TEST_DEMO__===true;
 let state, user, live;
 const seed=()=>{
  const event={id:'encuentro-2026',title:'Encuentro de conocimiento',description:'Un espacio para conectar ideas, compartir experiencias y construir lo que sigue. Completa tu inscripción y acompáñanos en nuestras conferencias.',location:'Bogotá · Auditorio principal',date:'2026-11-20',published:true,version:1,questions:[

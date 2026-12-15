@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '22'
       - name: Verificar comportamiento
-        run: node --test tests/*.test.mjs
+        run: node --import ./tests/demo-mode.mjs --test tests/*.test.mjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -42,3 +42,4 @@ jobs:
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
+
